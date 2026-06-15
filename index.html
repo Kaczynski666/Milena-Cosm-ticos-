@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Milena Cosméticos & Vestuário – Bayeux, PB</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blush:    #F7C5D5;
+      --petal:    #E8869F;
+      --rose:     #D4547A;
+      --berry:    #8B2252;
+      --cream:    #FDF6F9;
+      --charcoal: #1C1014;
+      --muted:    #7A5462;
+
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body:    'DM Sans', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--cream);
+      color: var(--charcoal);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 2.5rem;
+      background: rgba(253,246,249,0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--blush);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--rose);
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex; gap: 2rem; list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover { color: var(--rose); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 8rem 2.5rem 4rem;
+      gap: 1rem;
+      background: linear-gradient(135deg, var(--cream) 60%, var(--blush) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      right: -120px; bottom: -120px;
+      width: 480px; height: 480px;
+      background: radial-gradient(circle, var(--blush) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(3.2rem, 6vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--charcoal);
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--rose);
+    }
+
+    .hero-sub {
+      margin-top: 1.25rem;
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 400px;
+    }
+
+    .hero-actions {
+      margin-top: 2.5rem;
+      display: flex; gap: 1rem; flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 2rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 3px;
+      transition: all .25s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--rose);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--berry); }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--rose);
+      color: var(--rose);
+    }
+    .btn-outline:hover { background: var(--rose); color: #fff; }
+
+    /* butterfly deco */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-logo-img {
+      width: 100%;
+      max-width: 420px;
+      filter: drop-shadow(0 12px 40px rgba(212,84,122,0.22));
+      animation: float 5s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-14px); }
+    }
+
+    /* ── STRIP ── */
+    .strip {
+      background: var(--rose);
+      color: #fff;
+      padding: 0.75rem 2rem;
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .strip span {
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 2.5rem; }
+
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--charcoal);
+      max-width: 640px;
+    }
+
+    .section-title em { font-style: italic; color: var(--rose); }
+
+    /* ── SOBRE ── */
+    #sobre {
+      background: #fff;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .sobre-text p {
+      margin-top: 1.5rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .sobre-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .stat-card {
+      background: var(--cream);
+      border: 1px solid var(--blush);
+      border-radius: 6px;
+      padding: 1.75rem 1.5rem;
+    }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 2.8rem;
+      font-weight: 600;
+      color: var(--rose);
+      line-height: 1;
+    }
+
+    .stat-label {
+      margin-top: 0.4rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    /* ── CATEGORIAS ── */
+    #categorias { background: var(--cream); }
+
+    .cat-grid {
+      margin-top: 3rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .cat-card {
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--blush);
+      transition: transform .25s, box-shadow .25s;
+    }
+
+    .cat-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(212,84,122,0.14);
+    }
+
+    .cat-thumb {
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      background: linear-gradient(135deg, var(--blush), #fff);
+    }
+
+    .cat-body { padding: 1.25rem; }
+
+    .cat-body h3 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--charcoal);
+    }
+
+    .cat-body p {
+      margin-top: 0.4rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* ── LOCALIZAÇÃO ── */
+    #localizacao {
+      background: var(--charcoal);
+      color: #fff;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    #localizacao .section-label { color: var(--petal); }
+    #localizacao .section-title { color: #fff; }
+    #localizacao .section-title em { color: var(--petal); }
+
+    .info-list {
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .info-row {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .info-icon {
+      flex-shrink: 0;
+      width: 36px; height: 36px;
+      background: var(--rose);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+    }
+
+    .info-detail strong {
+      display: block;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--petal);
+      margin-bottom: 0.2rem;
+    }
+
+    .info-detail span {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.78);
+      line-height: 1.5;
+    }
+
+    .map-container {
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid var(--rose);
+      height: 360px;
+    }
+
+    .map-container iframe {
+      width: 100%; height: 100%; border: 0;
+    }
+
+    /* ── CONTATO ── */
+    #contato { background: var(--cream); text-align: center; }
+    #contato .section-title { margin: 0 auto; }
+    #contato p { margin: 1rem auto 0; max-width: 480px; color: var(--muted); }
+
+    .contact-cards {
+      margin-top: 3rem;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .contact-card {
+      background: #fff;
+      border: 1px solid var(--blush);
+      border-radius: 8px;
+      padding: 2rem 2.5rem;
+      text-align: center;
+      min-width: 180px;
+      transition: box-shadow .2s;
+    }
+
+    .contact-card:hover {
+      box-shadow: 0 8px 24px rgba(212,84,122,0.12);
+    }
+
+    .contact-card .ico { font-size: 2rem; margin-bottom: 0.75rem; }
+    .contact-card strong {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--rose);
+    }
+    .contact-card span {
+      display: block;
+      margin-top: 0.3rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--berry);
+      color: rgba(255,255,255,0.7);
+      padding: 2.5rem 2.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .footer-brand {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      color: #fff;
+      font-weight: 300;
+    }
+
+    footer p { font-size: 0.78rem; }
+
+    footer a {
+      color: var(--blush);
+      text-decoration: none;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 0.9rem 1.25rem; }
+      .nav-links { display: none; }
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 7rem 1.5rem 3rem;
+        text-align: center;
+      }
+      .hero-sub { margin: 1rem auto 0; }
+      .hero-actions { justify-content: center; }
+      .hero-visual { order: -1; }
+      .hero-logo-img { max-width: 280px; }
+      #sobre { grid-template-columns: 1fr; gap: 2.5rem; padding: 4rem 1.5rem; }
+      #localizacao { grid-template-columns: 1fr; padding: 4rem 1.5rem; }
+      section { padding: 4rem 1.5rem; }
+      footer { flex-direction: column; text-align: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-logo-img { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Milena Cosméticos</div>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#categorias">Categorias</a></li>
+    <li><a href="#localizacao">Localização</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <p class="hero-tag">Bayeux · Paraíba · Desde 2010</p>
+    <h1>Única<br /><em>igual a você!</em></h1>
+    <p class="hero-sub">
+      Cosméticos, perfumaria e vestuário com atendimento personalizado.
+      Há mais de 15 anos cuidando da sua beleza no coração do Centro de Bayeux.
+    </p>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <span>✨ Cosméticos &amp; Perfumaria</span>
+  <span>👗 Vestuário &amp; Acessórios</span>
+  <span>📍 Centro de Bayeux – PB</span>
+  <span>🕐 Desde 2010</span>
+</div>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="sobre-text">
+    <p class="section-label">Quem Somos</p>
+    <h2 class="section-title">Uma loja que <em>cuida de você</em></h2>
+    <p>
+      A Milena Cosméticos &amp; Vestuário nasceu em julho de 2010 com uma missão simples:
+      oferecer produtos de beleza e moda com qualidade e carinho, para que cada cliente
+      se sinta única.
+    </p>
+    <p>
+      Localizada na Rua Engenheiro de Carvalho, 201 – Lojas A e B, no Centro de Bayeux,
+      nossa loja é referência em cosméticos, perfumaria, higiene pessoal e artigos do
+      vestuário para toda a região.
+    </p>
+    <p>
+      Somos uma micro empresa individual, registrada e com situação ativa perante a
+      Receita Federal, comprometida com a transparência e a confiança dos nossos clientes.
+    </p>
+  </div>
+
+  <div class="sobre-stats">
+    <div class="stat-card">
+      <div class="stat-num">15+</div>
+      <div class="stat-label">Anos de tradição</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">2</div>
+      <div class="stat-label">Lojas no mesmo endereço</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">2</div>
+      <div class="stat-label">Segmentos atendidos</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">Ativa</div>
+      <div class="stat-label">Situação cadastral</div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIAS -->
+<section id="categorias">
+  <p class="section-label">O que oferecemos</p>
+  <h2 class="section-title">Produtos para <em>realçar</em> sua beleza</h2>
+  <div class="cat-grid">
+    <div class="cat-card">
+      <div class="cat-thumb">💄</div>
+      <div class="cat-body">
+        <h3>Cosméticos</h3>
+        <p>Maquiagem, bases, batons, sombras e muito mais para o seu look perfeito.</p>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-thumb">🌸</div>
+      <div class="cat-body">
+        <h3>Perfumaria</h3>
+        <p>Perfumes, colônias e fragrâncias nacionais e importadas para todos os gostos.</p>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-thumb">🧴</div>
+      <div class="cat-body">
+        <h3>Higiene Pessoal</h3>
+        <p>Cremes, sabonetes, shampoos e produtos para o cuidado do corpo e cabelo.</p>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-thumb">👗</div>
+      <div class="cat-body">
+        <h3>Vestuário</h3>
+        <p>Roupas e acessórios com estilo para compor looks modernos e elegantes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCALIZAÇÃO -->
+<section id="localizacao">
+  <div>
+    <p class="section-label">Onde Estamos</p>
+    <h2 class="section-title">Venha nos <em>visitar</em></h2>
+    <div class="info-list">
+      <div class="info-row">
+        <div class="info-icon">📍</div>
+        <div class="info-detail">
+          <strong>Endereço</strong>
+          <span>Rua Engenheiro de Carvalho, 201 – Lojas A e B<br>Centro · Bayeux – PB · CEP 58307-150</span>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">📞</div>
+        <div class="info-detail">
+          <strong>Telefone / WhatsApp</strong>
+          <span>(83) 98740-7882</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="map-container">
+    <iframe
+      src="https://maps.google.com/maps?q=Rua+Engenheiro+de+Carvalho+201+Centro+Bayeux+PB+Brasil&output=embed&z=16"
+      allowfullscreen
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="Localização Milena Cosméticos – Rua Engenheiro de Carvalho 201, Bayeux PB"
+    ></iframe>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <p class="section-label">Fale Conosco</p>
+  <h2 class="section-title">Estamos prontas para <em>te atender</em></h2>
+  <p>Tire suas dúvidas, pergunte sobre produtos ou venha pessoalmente nos visitar. Será um prazer te receber!</p>
+
+  <div class="contact-cards">
+    <div class="contact-card">
+      <div class="ico">📞</div>
+      <strong>Telefone / WhatsApp</strong>
+      <span>(83) 98740-7882</span>
+    </div>
+    <div class="contact-card">
+      <div class="ico">📍</div>
+      <strong>Endereço</strong>
+      <span>Centro, Bayeux – PB</span>
+    </div>
+    <div class="contact-card">
+      <div class="ico">🕐</div>
+      <strong>Funcionamento</strong>
+      <span>Seg – Sáb</span>
+    </div>
+  </div>
+
+  <div style="margin-top:3rem;">
+    <a
+      href="https://www.google.com/maps/search/Rua+Engenheiro+de+Carvalho+201+Bayeux+PB"
+      target="_blank"
+      rel="noopener"
+      class="btn btn-primary"
+    >Abrir no Google Maps</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-brand">Milena Cosméticos &amp; Vestuário</div>
+    <p style="margin-top:0.4rem;">Bayeux – PB</p>
+  </div>
+  <p>
+    © 2025 Milena Cosméticos &amp; Vestuário<br>
+    <a href="https://www.google.com/maps/search/Rua+Engenheiro+de+Carvalho+201+Bayeux+PB" target="_blank">Rua Engenheiro de Carvalho, 201 · Centro · Bayeux PB</a>
+  </p>
+</footer>
+
+</body>
+</html>
